@@ -1,0 +1,26 @@
+{
+  "priority": {
+    "cases": 120,
+    "oracle_matches": 120,
+    "reserve_lookups": 77,
+    "more_points": 82,
+    "more_visits": 47,
+    "same_rank": 32,
+    "planned_points": 1813,
+    "nearest_points": 1368,
+    "planned_visits": 400,
+    "nearest_visits": 353
+  },
+  "coverage": {
+    "cases": 120,
+    "oracle_matches": 120,
+    "reserve_lookups": 77,
+    "more_points": 81,
+    "more_visits": 48,
+    "same_rank": 32,
+    "planned_points": 1806,
+    "nearest_points": 1368,
+    "planned_visits": 403,
+    "nearest_visits": 353
+  }
+}

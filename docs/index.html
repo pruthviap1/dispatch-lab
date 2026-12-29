@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-engine="replay">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#103c38">
+  <title>Dispatch Lab · Shift planner</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/replay.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+<header><div class="wrap mast">
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c7f595"/><path d="M8 23V13Q8 8 13 8H23V18Q23 23 18 23Z" fill="none" stroke="#103c38" stroke-width="2.5"/><circle cx="8" cy="23" r="4" fill="#103c38"/><circle cx="23" cy="8" r="4" fill="#103c38"/></svg>Dispatch Lab</div>
+  <div class="mode"><span id="mode">Recorded replay</span><a href="https://github.com/pruthviap1/dispatch-lab">GitHub</a></div>
+</div></header>
+<main class="wrap">
+  <section class="intro"><div><div class="eyebrow">Bengaluru &nbsp; / &nbsp; 09:00 shift</div>
+    <h1>Four calls. One crew.</h1>
+    <p>Assign four simultaneous repair visits. Try taking Maya off shift before you approve.</p>
+  </div><button id="restart" class="outline">↻ &nbsp; Restart</button></section>
+  <div class="controls">
+    <fieldset><legend>Optimize for</legend><div id="goals" class="switch">
+      <button data-goal="priority" aria-pressed="true">Impact</button><button data-goal="coverage" aria-pressed="false">Visit count</button>
+    </div></fieldset>
+    <fieldset><legend>Team travel limit</legend><div id="caps" class="switch">
+      <button data-cap="35" aria-pressed="false">35 min</button><button data-cap="48" aria-pressed="true">48 min</button><button data-cap="60" aria-pressed="false">60 min</button>
+    </div></fieldset>
+    <button id="absence" class="warn">Take Maya off shift</button>
+  </div>
+  <form id="request" hidden><label for="brief">Ask the local model to choose a goal</label><div class="prompt"><input id="brief" maxlength="400" required placeholder="Visit as many sites as possible, even if we lose impact points."><button>Interpret &amp; plan</button></div></form>
+  <div id="message" role="status" aria-live="polite">Loading the shift…</div>
+  <div id="panels" hidden>
+    <section class="card proposal">
+      <div class="heading"><h2 id="version">Proposed visits</h2><span class="badge" id="status"></span></div>
+      <div class="stats">
+        <div><small>Visits covered</small><b id="count"></b></div>
+        <div><small>Travel minutes</small><b id="time"></b></div>
+        <div><small>Impact points</small><b id="points"></b></div>
+      </div>
+      <div class="headrow"><span>Repair / location</span><span>Engineer</span><span>Travel</span></div>
+      <div id="rows"></div>
+      <div class="actions"><div><strong id="actionsTitle">Your decision</strong><small id="booked"></small></div>
+        <div class="buttons"><button id="reject" class="outline">Reject</button><button id="approve">Approve plan</button></div>
+      </div>
+    </section>
+    <aside>
+      <section class="card comparison">
+        <h2>Why this plan?</h2>
+        <div class="bars" id="bars"></div>
+        <p id="explanation"></p>
+        <details><summary>See nearest-first assignments</summary><div id="greedy"></div></details>
+      </section>
+      <section class="card timeline">
+        <div class="heading"><h2>Agent trace</h2><span class="stepcount" id="steps"></span></div>
+        <ol id="trace"></ol>
+      </section>
+    </aside>
+  </div>
+  <details class="notes"><summary>How to read this simulation</summary>
+    <p><b>Impact</b> adds the point values on the tickets. <b>Visit count</b> rewards the number served first. Each technician takes at most one visit. The limit is the sum of travel minutes for the team. A fresh shift starts when you change a setting.</p>
+    <p>Nearest-first takes the quickest eligible engineer for each ticket in order. The agent checks combinations, including leaving a ticket open. If regular staff cannot cover everything, it asks for backup quotes. Both strategies see the same retrieved routes.</p>
+    <p>Try 35 minutes with Maya absent. Compare the two goals. Covering an extra visit can mean leaving the eight-point power relay unresolved.</p>
+  </details>
+  <footer><span id="foot"></span><span>Fictional visits and travel times. No real bookings.</span></footer>
+</main>
+</body></html>
